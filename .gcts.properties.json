@@ -1,0 +1,12 @@
+{
+  "name": "ozdemiryigit-ebeyannameall",
+  "version": "1.0.0",
+  "description": "ozdemiryigit-ebeyannameall",
+  "repositoryLayout": {
+    "format": "json",
+    "formatVersion": "6",
+    "keepClient": "false",
+    "metaInformation": ".gctsmetadata/",
+    "tableContent": "true"
+  }
+}
