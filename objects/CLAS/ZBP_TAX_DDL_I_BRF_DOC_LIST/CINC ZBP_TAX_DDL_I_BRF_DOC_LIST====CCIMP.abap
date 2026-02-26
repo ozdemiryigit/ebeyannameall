@@ -656,38 +656,73 @@ CLASS lhc_ZTAX_DDL_I_BRF_DOC_LIST IMPLEMENTATION.
 
     "->
 
+*    LOOP AT lt_isy INTO ls_isy.
+*
+*      lv_isyadrno = ls_isy-isyadrno.
+*      CONDENSE lv_isyadrno NO-GAPS.
+*
+*      CONCATENATE lv_xml_string
+*                   '<ekler>'
+*                    '<isyeriCalisanSGKBilgileri>'
+*                      '<calisanlarinIsyeriBilgileri>'
+*                        '<calisanlarinIsyeriBilgisi>'
+*                          '<isyeriTur>' ls_isy-isytr '</isyeriTur>'
+*                          '<isyeriKod>' ls_isy-isykd '</isyeriKod>'
+*                          '<ticaretSicilNo>' ls_isy-isyscno '</ticaretSicilNo>'
+*                          '<ticaretSicilMudurluk>' ls_isy-tscm '</ticaretSicilMudurluk>'
+*                          '<isyeriFaaliyetKod>' ls_isy-isyfkd '</isyeriFaaliyetKod>'
+*                          '<isyeriAdi>' ls_isy-isyad '</isyeriAdi>'
+*                          '<isyeriAdresNo>' lv_isyadrno '</isyeriAdresNo>'
+*                          '<isyeriMulkiyetDurum>' ls_isy-isymlkdr '</isyeriMulkiyetDurum>'
+*                        '</calisanlarinIsyeriBilgisi>'
+*                      '</calisanlarinIsyeriBilgileri>'
+*                    '</isyeriCalisanSGKBilgileri>'
+*                  '</ekler>'
+*                '</ozel>'
+*                  INTO lv_xml_string.
+**                SEPARATED BY space.
+*
+*
+*    ENDLOOP.
+*
+*    CONCATENATE lv_xml_string
+*            '</beyanname>'
+*            INTO lv_xml_string.
+    CONCATENATE lv_xml_string
+                '<ekler>'
+                '<isyeriCalisanSGKBilgileri>'
+                '<calisanlarinIsyeriBilgileri>'
+                INTO lv_xml_string.
+
+    " Döngü: sadece <calisanlarinIsyeriBilgisi> kısmı
     LOOP AT lt_isy INTO ls_isy.
 
       lv_isyadrno = ls_isy-isyadrno.
       CONDENSE lv_isyadrno NO-GAPS.
 
       CONCATENATE lv_xml_string
-                   '<ekler>'
-                    '<isyeriCalisanSGKBilgileri>'
-                      '<calisanlarinIsyeriBilgileri>'
-                        '<calisanlarinIsyeriBilgisi>'
-                          '<isyeriTur>' ls_isy-isytr '</isyeriTur>'
-                          '<isyeriKod>' ls_isy-isykd '</isyeriKod>'
-                          '<ticaretSicilNo>' ls_isy-isyscno '</ticaretSicilNo>'
-                          '<ticaretSicilMudurluk>' ls_isy-tscm '</ticaretSicilMudurluk>'
-                          '<isyeriFaaliyetKod>' ls_isy-isyfkd '</isyeriFaaliyetKod>'
-                          '<isyeriAdi>' ls_isy-isyad '</isyeriAdi>'
-                          '<isyeriAdresNo>' lv_isyadrno '</isyeriAdresNo>'
-                          '<isyeriMulkiyetDurum>' ls_isy-isymlkdr '</isyeriMulkiyetDurum>'
-                        '</calisanlarinIsyeriBilgisi>'
-                      '</calisanlarinIsyeriBilgileri>'
-                    '</isyeriCalisanSGKBilgileri>'
-                  '</ekler>'
-                '</ozel>'
+                  '<calisanlarinIsyeriBilgisi>'
+                    '<isyeriTur>' ls_isy-isytr '</isyeriTur>'
+                    '<isyeriKod>' ls_isy-isykd '</isyeriKod>'
+                    '<ticaretSicilNo>' ls_isy-isyscno '</ticaretSicilNo>'
+                    '<ticaretSicilMudurluk>' ls_isy-tscm '</ticaretSicilMudurluk>'
+                    '<isyeriFaaliyetKod>' ls_isy-isyfkd '</isyeriFaaliyetKod>'
+                    '<isyeriAdi>' ls_isy-isyad '</isyeriAdi>'
+                    '<isyeriAdresNo>' lv_isyadrno '</isyeriAdresNo>'
+                    '<isyeriMulkiyetDurum>' ls_isy-isymlkdr '</isyeriMulkiyetDurum>'
+                  '</calisanlarinIsyeriBilgisi>'
                   INTO lv_xml_string.
-*                SEPARATED BY space.
-
 
     ENDLOOP.
 
+    " LOOP sonrası kapanış etiketleri
     CONCATENATE lv_xml_string
-            '</beyanname>'
-            INTO lv_xml_string.
+                '</calisanlarinIsyeriBilgileri>'
+                '</isyeriCalisanSGKBilgileri>'
+                '</ekler>'
+                '</ozel>'
+                '</beyanname>'
+                INTO lv_xml_string.
 
     CLEAR lv_filename.
     CONCATENATE lv_dyolu
