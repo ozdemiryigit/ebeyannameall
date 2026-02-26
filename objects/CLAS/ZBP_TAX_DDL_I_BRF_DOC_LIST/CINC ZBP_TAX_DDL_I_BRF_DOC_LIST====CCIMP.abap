@@ -226,10 +226,15 @@ CLASS lhc_ZTAX_DDL_I_BRF_DOC_LIST IMPLEMENTATION.
 *               INTO @lv_dyolu.
 
     SELECT SINGLE *
-
         FROM ztax_T_isy
         WHERE bukrs EQ @p_bukrs
                 INTO @ls_isy.
+
+
+    SELECT  *
+        FROM ztax_T_isy
+        WHERE bukrs EQ @p_bukrs
+        INTO TABLE @DATA(lt_isy).
 
     SELECT SINGLE *
         FROM ztax_T_tscm
@@ -651,34 +656,38 @@ CLASS lhc_ZTAX_DDL_I_BRF_DOC_LIST IMPLEMENTATION.
 
     "->
 
-    lv_isyadrno = ls_isy-isyadrno.
-    CONDENSE lv_isyadrno NO-GAPS.
+    LOOP AT lt_isy INTO ls_isy.
 
-    CONCATENATE lv_xml_string
-                 '<ekler>'
-                  '<isyeriCalisanSGKBilgileri>'
-                    '<calisanlarinIsyeriBilgileri>'
-                      '<calisanlarinIsyeriBilgisi>'
-                        '<isyeriTur>' ls_isy-isytr '</isyeriTur>'
-                        '<isyeriKod>' ls_isy-isykd '</isyeriKod>'
-                        '<ticaretSicilNo>' ls_isy-isyscno '</ticaretSicilNo>'
-                        '<ticaretSicilMudurluk>' ls_isy-tscm '</ticaretSicilMudurluk>'
-                        '<isyeriFaaliyetKod>' ls_isy-isyfkd '</isyeriFaaliyetKod>'
-                        '<isyeriAdi>' ls_isy-isyad '</isyeriAdi>'
-                        '<isyeriAdresNo>' lv_isyadrno '</isyeriAdresNo>'
-                        '<isyeriMulkiyetDurum>' ls_isy-isymlkdr '</isyeriMulkiyetDurum>'
-                      '</calisanlarinIsyeriBilgisi>'
-                    '</calisanlarinIsyeriBilgileri>'
-                  '</isyeriCalisanSGKBilgileri>'
-                '</ekler>'
-              '</ozel>'
-                INTO lv_xml_string.
+      lv_isyadrno = ls_isy-isyadrno.
+      CONDENSE lv_isyadrno NO-GAPS.
+
+      CONCATENATE lv_xml_string
+                   '<ekler>'
+                    '<isyeriCalisanSGKBilgileri>'
+                      '<calisanlarinIsyeriBilgileri>'
+                        '<calisanlarinIsyeriBilgisi>'
+                          '<isyeriTur>' ls_isy-isytr '</isyeriTur>'
+                          '<isyeriKod>' ls_isy-isykd '</isyeriKod>'
+                          '<ticaretSicilNo>' ls_isy-isyscno '</ticaretSicilNo>'
+                          '<ticaretSicilMudurluk>' ls_isy-tscm '</ticaretSicilMudurluk>'
+                          '<isyeriFaaliyetKod>' ls_isy-isyfkd '</isyeriFaaliyetKod>'
+                          '<isyeriAdi>' ls_isy-isyad '</isyeriAdi>'
+                          '<isyeriAdresNo>' lv_isyadrno '</isyeriAdresNo>'
+                          '<isyeriMulkiyetDurum>' ls_isy-isymlkdr '</isyeriMulkiyetDurum>'
+                        '</calisanlarinIsyeriBilgisi>'
+                      '</calisanlarinIsyeriBilgileri>'
+                    '</isyeriCalisanSGKBilgileri>'
+                  '</ekler>'
+                '</ozel>'
+                  INTO lv_xml_string.
 *                SEPARATED BY space.
 
+
+    ENDLOOP.
+
     CONCATENATE lv_xml_string
-                '</beyanname>'
-                INTO lv_xml_string.
-*                SEPARATED BY space.
+            '</beyanname>'
+            INTO lv_xml_string.
 
     CLEAR lv_filename.
     CONCATENATE lv_dyolu

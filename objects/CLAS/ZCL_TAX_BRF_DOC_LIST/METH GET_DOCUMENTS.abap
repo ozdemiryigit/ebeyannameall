@@ -275,10 +275,10 @@
       CLEAR ls_collect.
       CLEAR ls_data_wh.
 
-      delete lt_data_wh where bukrs = ls_data-bukrs
-                          and belnr = ls_data-belnr
-                          and gjahr = ls_data-gjahr
-                          and witht = ls_data-witht.
+      DELETE lt_data_wh WHERE bukrs = ls_data-bukrs
+                          AND belnr = ls_data-belnr
+                          AND gjahr = ls_data-gjahr
+                          AND witht = ls_data-witht.
 
     ENDLOOP.
 

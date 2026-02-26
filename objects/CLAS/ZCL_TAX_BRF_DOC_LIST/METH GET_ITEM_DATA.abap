@@ -281,6 +281,9 @@
                             )
                        APPENDING CORRESPONDING FIELDS OF TABLE @et_data.
 
+    SORT et_data BY bukrs gjahr belnr docln ryear fiscyearper hsl wsl.
+    DELETE ADJACENT DUPLICATES FROM et_data COMPARING ALL FIELDS.
+
     "ters kayıtların temizlenmesi
     lt_reversed  = et_data.
     lt_reversing = et_data.
